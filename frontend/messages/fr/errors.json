@@ -161,5 +161,8 @@
   "ITEM_LOOKUP_FAILED": "La recherche n'a pas répondu. Réessayez plus tard.",
   "FETCH_FAILED": "Impossible de joindre l'adresse. Vérifiez-la ou réessayez plus tard.",
   "FETCH_REFUSED": "Cette adresse ne peut pas être utilisée. Il faut une adresse https publique.",
-  "FETCH_TOO_LARGE": "Le contenu envoyé par cette adresse est trop volumineux."
+  "FETCH_TOO_LARGE": "Le contenu envoyé par cette adresse est trop volumineux.",
+  "CALENDAR_UNAVAILABLE": "Votre agenda ne peut pas être lu pour le moment. Réessayez plus tard ou reconnectez-le dans les paramètres.",
+  "CALENDAR_INVALID": "Cette adresse ne mène pas à un agenda lisible.",
+  "CALENDAR_EVENT_NOT_FOUND": "Cet événement est terminé ou ne figure plus dans votre agenda."
 }

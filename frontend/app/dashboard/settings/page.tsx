@@ -29,6 +29,7 @@ import {
   geolocationFailureKey,
 } from '@/lib/location';
 import { HomesCard } from '@/components/homes/homes-card';
+import { CalendarCard } from '@/components/calendar/calendar-card';
 import { translateCode, useDescribeError, type ErrorTranslator } from '@/lib/errors';
 import { Preferences, StyleProfile, AIEndpoint } from '@/lib/types';
 import { AIModelSelect } from '@/components/ai-model-select';
@@ -736,6 +737,8 @@ export default function SettingsPage() {
         </Card>
 
         <HomesCard />
+
+        <CalendarCard />
 
         {/* Body Measurements */}
         <Card>

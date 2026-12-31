@@ -43,6 +43,7 @@ export const NAMESPACES = [
   'outfits',
   'homes',
   'constants',
+  'calendar',
   'errors',
 ] as const;
 

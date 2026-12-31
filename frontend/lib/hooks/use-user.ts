@@ -73,6 +73,8 @@ export function useUpdateUserProfile({ toastsOwnErrors = false } = {}) {
       queryClient.invalidateQueries({ queryKey: queryKeys.userProfile });
       // A saved location or timezone belongs to the current home.
       queryClient.invalidateQueries({ queryKey: queryKeys.homes });
+      // Events are listed by the timezone of the profile.
+      queryClient.invalidateQueries({ queryKey: queryKeys.calendar });
     },
   });
 }

@@ -74,6 +74,7 @@ function useHomeMutation<T>(request: (variables: T) => Promise<Home[]>) {
       // The current home sets the location and timezone of the profile.
       queryClient.invalidateQueries({ queryKey: queryKeys.userProfile });
       queryClient.invalidateQueries({ queryKey: queryKeys.weather });
+      queryClient.invalidateQueries({ queryKey: queryKeys.calendar });
       queryClient.invalidateQueries({ queryKey: queryKeys.items.all });
       queryClient.invalidateQueries({ queryKey: queryKeys.everyItem });
     },

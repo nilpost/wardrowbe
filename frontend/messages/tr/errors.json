@@ -161,5 +161,8 @@
   "ITEM_LOOKUP_FAILED": "Arama yanıt vermedi. Daha sonra tekrar dene.",
   "FETCH_FAILED": "Adrese ulaşılamadı. Adresi kontrol et veya daha sonra tekrar dene.",
   "FETCH_REFUSED": "Bu adres kullanılamaz. Herkese açık bir https adresi olmalı.",
-  "FETCH_TOO_LARGE": "Bu adresin gönderdiği içerik çok büyük."
+  "FETCH_TOO_LARGE": "Bu adresin gönderdiği içerik çok büyük.",
+  "CALENDAR_UNAVAILABLE": "Takvimin şu anda okunamıyor. Daha sonra tekrar dene veya Ayarlar'dan yeniden bağla.",
+  "CALENDAR_INVALID": "Bu adres okunabilir bir takvime götürmüyor.",
+  "CALENDAR_EVENT_NOT_FOUND": "Bu etkinlik sona ermiş veya artık takviminde yok."
 }

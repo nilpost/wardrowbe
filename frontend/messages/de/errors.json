@@ -161,5 +161,8 @@
   "ITEM_LOOKUP_FAILED": "Die Suche hat nicht geantwortet. Versuche es später erneut.",
   "FETCH_FAILED": "Die Adresse ist nicht erreichbar. Prüfe sie oder versuche es später erneut.",
   "FETCH_REFUSED": "Diese Adresse kann nicht verwendet werden. Sie muss eine öffentliche https-Adresse sein.",
-  "FETCH_TOO_LARGE": "Der Inhalt dieser Adresse ist zu groß."
+  "FETCH_TOO_LARGE": "Der Inhalt dieser Adresse ist zu groß.",
+  "CALENDAR_UNAVAILABLE": "Dein Kalender kann gerade nicht gelesen werden. Versuche es später erneut oder verbinde ihn in den Einstellungen neu.",
+  "CALENDAR_INVALID": "Diese Adresse führt nicht zu einem lesbaren Kalender.",
+  "CALENDAR_EVENT_NOT_FOUND": "Dieser Termin ist vorbei oder nicht mehr in deinem Kalender."
 }
