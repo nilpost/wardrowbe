@@ -156,5 +156,10 @@
   "HOME_LIMIT_REACHED": "最多可以有 {limit} 个住处。",
   "CLOSET_LIMIT_REACHED": "一个住处最多可以有 {limit} 个衣柜。",
   "LAST_HOME": "无法删除最后一个住处。",
-  "INSUFFICIENT_ITEMS_AT_HOME": "当前住处的衣物不够。请移一些过去，或切换住处。"
+  "INSUFFICIENT_ITEMS_AT_HOME": "当前住处的衣物不够。请移一些过去，或切换住处。",
+  "ITEM_LOOKUP_DISABLED": "此服务器未设置单品查找。",
+  "ITEM_LOOKUP_FAILED": "搜索服务没有响应，请稍后再试。",
+  "FETCH_FAILED": "无法访问该地址。请检查地址或稍后再试。",
+  "FETCH_REFUSED": "无法使用此地址。必须是公开的 https 地址。",
+  "FETCH_TOO_LARGE": "该地址返回的内容过大。"
 }

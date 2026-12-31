@@ -156,5 +156,10 @@
   "HOME_LIMIT_REACHED": "Puedes tener hasta {limit} casas.",
   "CLOSET_LIMIT_REACHED": "Una casa puede tener hasta {limit} armarios.",
   "LAST_HOME": "No se puede eliminar tu última casa.",
-  "INSUFFICIENT_ITEMS_AT_HOME": "No hay suficientes prendas en tu casa actual. Mueve algunas allí o cambia de casa."
+  "INSUFFICIENT_ITEMS_AT_HOME": "No hay suficientes prendas en tu casa actual. Mueve algunas allí o cambia de casa.",
+  "ITEM_LOOKUP_DISABLED": "La búsqueda de prendas no está configurada en este servidor.",
+  "ITEM_LOOKUP_FAILED": "El buscador no ha respondido. Inténtalo más tarde.",
+  "FETCH_FAILED": "No se ha podido acceder a la dirección. Compruébala o inténtalo más tarde.",
+  "FETCH_REFUSED": "Esta dirección no se puede usar. Debe ser una dirección https pública.",
+  "FETCH_TOO_LARGE": "Lo que envía esta dirección es demasiado grande."
 }

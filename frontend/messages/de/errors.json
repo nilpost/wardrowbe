@@ -156,5 +156,10 @@
   "HOME_LIMIT_REACHED": "Du kannst bis zu {limit} Wohnungen haben.",
   "CLOSET_LIMIT_REACHED": "Eine Wohnung kann bis zu {limit} Schränke haben.",
   "LAST_HOME": "Deine letzte Wohnung kann nicht gelöscht werden.",
-  "INSUFFICIENT_ITEMS_AT_HOME": "In deiner aktuellen Wohnung gibt es nicht genug Stücke. Verschiebe welche dorthin oder wechsle die Wohnung."
+  "INSUFFICIENT_ITEMS_AT_HOME": "In deiner aktuellen Wohnung gibt es nicht genug Stücke. Verschiebe welche dorthin oder wechsle die Wohnung.",
+  "ITEM_LOOKUP_DISABLED": "Die Artikelsuche ist auf diesem Server nicht eingerichtet.",
+  "ITEM_LOOKUP_FAILED": "Die Suche hat nicht geantwortet. Versuche es später erneut.",
+  "FETCH_FAILED": "Die Adresse ist nicht erreichbar. Prüfe sie oder versuche es später erneut.",
+  "FETCH_REFUSED": "Diese Adresse kann nicht verwendet werden. Sie muss eine öffentliche https-Adresse sein.",
+  "FETCH_TOO_LARGE": "Der Inhalt dieser Adresse ist zu groß."
 }

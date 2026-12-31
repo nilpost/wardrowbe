@@ -156,5 +156,10 @@
   "HOME_LIMIT_REACHED": "Vous pouvez avoir jusqu'à {limit} domiciles.",
   "CLOSET_LIMIT_REACHED": "Un domicile peut avoir jusqu'à {limit} placards.",
   "LAST_HOME": "Votre dernier domicile ne peut pas être supprimé.",
-  "INSUFFICIENT_ITEMS_AT_HOME": "Il n'y a pas assez d'articles dans votre domicile actuel. Déplacez-en quelques-uns ou changez de domicile."
+  "INSUFFICIENT_ITEMS_AT_HOME": "Il n'y a pas assez d'articles dans votre domicile actuel. Déplacez-en quelques-uns ou changez de domicile.",
+  "ITEM_LOOKUP_DISABLED": "La recherche d'articles n'est pas configurée sur ce serveur.",
+  "ITEM_LOOKUP_FAILED": "La recherche n'a pas répondu. Réessayez plus tard.",
+  "FETCH_FAILED": "Impossible de joindre l'adresse. Vérifiez-la ou réessayez plus tard.",
+  "FETCH_REFUSED": "Cette adresse ne peut pas être utilisée. Il faut une adresse https publique.",
+  "FETCH_TOO_LARGE": "Le contenu envoyé par cette adresse est trop volumineux."
 }

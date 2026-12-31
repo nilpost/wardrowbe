@@ -156,5 +156,10 @@
   "HOME_LIMIT_REACHED": "You can have up to {limit} homes.",
   "CLOSET_LIMIT_REACHED": "A home can have up to {limit} closets.",
   "LAST_HOME": "Your last home can't be deleted.",
-  "INSUFFICIENT_ITEMS_AT_HOME": "There aren't enough items at your current home. Move some there or switch home."
+  "INSUFFICIENT_ITEMS_AT_HOME": "There aren't enough items at your current home. Move some there or switch home.",
+  "ITEM_LOOKUP_DISABLED": "Item lookup is not set up on this server.",
+  "ITEM_LOOKUP_FAILED": "The search did not answer. Try again later.",
+  "FETCH_FAILED": "The address could not be reached. Check it or try again later.",
+  "FETCH_REFUSED": "This address cannot be used. It must be a public https address.",
+  "FETCH_TOO_LARGE": "What this address sends is too large."
 }

@@ -156,5 +156,10 @@
   "HOME_LIMIT_REACHED": "집은 {limit}개까지 등록할 수 있어요.",
   "CLOSET_LIMIT_REACHED": "집 하나에 옷장은 {limit}개까지 등록할 수 있어요.",
   "LAST_HOME": "마지막 집은 삭제할 수 없어요.",
-  "INSUFFICIENT_ITEMS_AT_HOME": "현재 집에 아이템이 부족해요. 아이템을 옮기거나 다른 집으로 바꿔 보세요."
+  "INSUFFICIENT_ITEMS_AT_HOME": "현재 집에 아이템이 부족해요. 아이템을 옮기거나 다른 집으로 바꿔 보세요.",
+  "ITEM_LOOKUP_DISABLED": "이 서버에는 아이템 검색이 설정되어 있지 않아요.",
+  "ITEM_LOOKUP_FAILED": "검색 서비스가 응답하지 않아요. 나중에 다시 시도하세요.",
+  "FETCH_FAILED": "주소에 연결할 수 없어요. 주소를 확인하거나 나중에 다시 시도하세요.",
+  "FETCH_REFUSED": "이 주소는 사용할 수 없어요. 공개된 https 주소여야 해요.",
+  "FETCH_TOO_LARGE": "이 주소에서 보낸 데이터가 너무 커요."
 }
