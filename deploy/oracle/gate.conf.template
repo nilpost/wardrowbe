@@ -1,0 +1,27 @@
+# Signs people in with their Tailscale account. `tailscale serve` removes any Tailscale-User-*
+# header a client sends and adds its own, so the login below is the real one. Every Remote-*
+# header is set here, which replaces whatever the client sent.
+server {
+    listen 8081;
+    server_name _;
+    client_max_body_size ${NGINX_CLIENT_MAX_BODY_SIZE};
+
+    # No Tailscale account: a tagged device, Tailscale Funnel, or not through Tailscale at all.
+    if ($http_tailscale_user_login = "") {
+        return 403;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:80;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $http_x_forwarded_for;
+        proxy_set_header Remote-User $http_tailscale_user_login;
+        proxy_set_header Remote-Email $http_tailscale_user_login;
+        proxy_set_header Remote-Name $http_tailscale_user_login;
+        proxy_set_header Remote-Groups "";
+        proxy_set_header X-Forward-Auth-Secret ${FORWARD_AUTH_SECRET};
+        proxy_read_timeout ${NGINX_AI_TIMEOUT}s;
+        proxy_send_timeout ${NGINX_AI_TIMEOUT}s;
+    }
+}
