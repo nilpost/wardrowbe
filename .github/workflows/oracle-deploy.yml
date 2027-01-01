@@ -8,11 +8,67 @@ on:
 permissions:
   contents: read
 
+env:
+  APP_URL: http://localhost:8080
+
 jobs:
-  arm:
-    name: Install on an ARM server
+  use:
+    name: Install and use on an ARM server
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 60
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # The browser for the screenshots downloads while the app builds.
+      - name: Install
+        run: |
+          used() { awk '/^MemTotal/ {t=$2} /^MemAvailable/ {a=$2} END {printf "%d\n", (t-a)/1024}' /proc/meminfo; }
+          echo "System memory used before: $(used) MiB"
+          (while sleep 0.5; do used; done > "$RUNNER_TEMP/build.txt") &
+          sampler=$!
+          mkdir -p "$RUNNER_TEMP/shots"
+          (cd "$RUNNER_TEMP/shots" && npm init -y && npm install --ignore-scripts playwright@1.57.0 &&
+            npx playwright install --with-deps chromium) > "$RUNNER_TEMP/browser.txt" 2>&1 &
+          browser=$!
+          sudo APP_URL="$APP_URL" deploy/oracle/setup.sh
+          wait "$browser" || { tail -30 "$RUNNER_TEMP/browser.txt"; exit 1; }
+          kill "$sampler"
+          echo "Highest system memory used while building: $(sort -n "$RUNNER_TEMP/build.txt" | tail -1) MiB"
+          echo "System memory used at rest: $(used) MiB"
+
+      - name: Use it
+        run: sudo python3 deploy/oracle/smoke.py
+
+      # The kernel records the true peak, file cache included, so short spikes are not missed.
+      - name: Peak memory
+        run: |
+          for name in $(sudo docker ps --format '{{.Names}}'); do
+            id="$(sudo docker inspect -f '{{.Id}}' "$name")"
+            dir="$(sudo find /sys/fs/cgroup -type d -name "*$id*" | head -1)"
+            echo "$name $(sudo cat "$dir/memory.peak") $(sudo awk '$1 == "anon" {print $2}' "$dir/memory.stat")"
+          done | awk '{printf "%-24s peak %5d MiB, now %5d MiB\n", $1, $2/1048576, $3/1048576; p+=$2; n+=$3}
+                      END {printf "%-24s peak %5d MiB, now %5d MiB\n", "total", p/1048576, n/1048576}'
+
+      - name: Screenshots
+        working-directory: ${{ runner.temp }}/shots
+        run: node "$GITHUB_WORKSPACE/deploy/oracle/shots.cjs"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/shots/*.png
+
+      - name: Logs
+        if: failure()
+        run: sudo docker compose logs --tail 80
+
+  restore:
+    name: Update, back up and restore
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -21,53 +77,30 @@ jobs:
       - name: Lint scripts
         run: shellcheck deploy/oracle/*.sh
 
-      - name: Install
-        run: sudo APP_URL=http://localhost:8080 deploy/oracle/setup.sh
-
-      - name: Memory at rest
+      - name: Install and add items
         run: |
-          sudo docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}'
-
-      - name: Use it
-        run: |
-          (while sleep 1; do sudo docker stats --no-stream --format '{{.Name}} {{.MemUsage}}'; done > "$RUNNER_TEMP/stats.txt") &
-          sampler=$!
+          sudo APP_URL="$APP_URL" deploy/oracle/setup.sh
           sudo python3 deploy/oracle/smoke.py
-          kill "$sampler"
-          echo "Highest memory per service (MiB):"
-          awk '{v=$2; if (v ~ /GiB/) {sub(/GiB/,"",v); v*=1024} else sub(/MiB/,"",v); if (v+0>m[$1]) m[$1]=v+0}
-               END {for (n in m) {printf "%-24s %6.0f\n", n, m[n]; t+=m[n]} printf "%-24s %6.0f\n", "total", t}' "$RUNNER_TEMP/stats.txt"
 
-      - name: Run setup again, back up and restore
+      - name: Run setup again
+        run: sudo APP_URL="$APP_URL" deploy/oracle/setup.sh
+
+      - name: Restore into an empty install
         run: |
-          sudo APP_URL=http://localhost:8080 deploy/oracle/setup.sh > "$RUNNER_TEMP/second.txt" 2>&1 || { tail -50 "$RUNNER_TEMP/second.txt"; exit 1; }
           b="$(sudo find /var/backups/wardrowbe -mindepth 1 -maxdepth 1 -name '20*' | sort | tail -1)"
           count() { sudo docker compose exec -T postgres psql -U wardrobe -d wardrobe -Atc 'select count(*) from clothing_items'; }
           files() { sudo docker compose exec -T backend sh -c 'find /data/uploads -type f | wc -l'; }
           before="$(count) $(files)"
           sudo docker compose down --volumes
           sudo cp "$b/env" .env
-          sudo docker compose up -d postgres redis backend
-          sleep 15
+          sudo docker compose up -d --wait postgres redis
+          sudo docker compose up -d backend
           sudo cat "$b/database.dump" | sudo docker compose exec -T postgres sh -c 'pg_restore --clean --if-exists -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
           sudo cat "$b/photos.tar.gz" | sudo docker compose exec -T backend tar -C /data/uploads -xzf -
           sudo docker compose up -d
           after="$(count) $(files)"
           echo "items and files before: $before, after: $after"
           [ "$before" = "$after" ] && [ "${before%% *}" = 3 ]
-
-      - name: Screenshots
-        run: |
-          mkdir -p "$RUNNER_TEMP/shots" && cd "$RUNNER_TEMP/shots"
-          npm init -y >/dev/null && npm install --silent --ignore-scripts playwright@1.57.0
-          npx playwright install --with-deps chromium >/dev/null
-          node "$GITHUB_WORKSPACE/deploy/oracle/shots.cjs"
-
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always()
-        with:
-          name: screenshots
-          path: ${{ runner.temp }}/shots/*.png
 
       - name: Logs
         if: failure()
