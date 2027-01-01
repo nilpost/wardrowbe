@@ -28,6 +28,7 @@ if [ -z "${APP_URL:-}" ]; then
     use_tailscale=1
     if ! command -v tailscale >/dev/null; then
         say "Installing Tailscale"
+        # shellcheck source=/dev/null
         . /etc/os-release
         base="https://pkgs.tailscale.com/stable/ubuntu/$VERSION_CODENAME"
         curl -fsSL "$base.noarmor.gpg" -o /usr/share/keyrings/tailscale-archive-keyring.gpg
