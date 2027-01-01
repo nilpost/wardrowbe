@@ -12,7 +12,7 @@ cannot be changed, and free servers exist only there. Then go to **Compute > Ins
 | Setting | Value |
 |---|---|
 | Image | Canonical Ubuntu 24.04 (the full image, not Minimal) |
-| Shape | Ampere, `VM.Standard.A1.Flex`, 2 OCPUs, 6 GB memory |
+| Shape | Ampere, `VM.Standard.A1.Flex`, 2 OCPUs, 4 GB memory |
 | Network | Create a new virtual network, with a public IPv4 address |
 | SSH keys | Paste your **public** key |
 | Boot volume | Default size |
@@ -20,8 +20,9 @@ cannot be changed, and free servers exist only there. Then go to **Compute > Ins
 The shape must show **Always Free-eligible**. "Out of capacity" means that region has no free server left
 right now: try another availability domain, or again later.
 
-The free allowance is 2 OCPUs and 12 GB in total. Oracle may reclaim a server when its processor, network
-and memory use all stay under 20% for seven days, so 6 GB is safer than 12 GB.
+The free allowance is 2 OCPUs and 12 GB in total. In the ARM test the app used about 0.5 GB when idle and
+1.5 GB at its peak, so 4 GB is enough. A bigger server is also more likely to be taken away: Oracle may
+reclaim one when its processor, network and memory use all stay under 20% for seven days.
 
 ## 2. Install
 
