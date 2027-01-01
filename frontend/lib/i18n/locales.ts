@@ -42,6 +42,7 @@ export const NAMESPACES = [
   'pairings',
   'outfits',
   'homes',
+  'kiosk',
   'constants',
   'calendar',
   'errors',
